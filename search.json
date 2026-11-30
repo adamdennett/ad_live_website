@@ -4,7 +4,7 @@
     "href": "teaching/index.html",
     "title": "Teaching",
     "section": "",
-    "text": "teaching\n\nR\n\nstatistics\n\nUCL\n\n\n\nModule materials repository for CASA0007 Quantitative Methods at UCL CASA.\n\n\n\nOct 9, 2025\n\n\n\n\n\n\nNo matching items"
+    "text": "teaching\n\nR\n\nPython\n\nstatistics\n\nUCL\n\n\n\nThe full 2026/27 module site: lectures, practicals and assessment for UCL CASA’s postgraduate quantitative methods module.\n\n\n\nSep 28, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "teaching/index.html#github-teaching-resources",
@@ -154,10 +154,10 @@
     "text": "Wednesday 18 November 2026 · Department of Real Estate and Planning, Henley Business School, University of Reading\nHow far can modelling help a city plan its schools? Using Brighton & Hove’s secondary school system as a case study, this talk looks at what AI and collective intelligence can add to applied urban modelling, drawing on a model of the system built entirely from published data.\nThe model and its documentation: Brighton & Hove’s secondary school system.\nThe same talk, at other venues: Brighton AI and the University of Glasgow."
   },
   {
-    "objectID": "teaching/2025-10-casa0007-quantitative-methods/index.html",
-    "href": "teaching/2025-10-casa0007-quantitative-methods/index.html",
-    "title": "CASA0007 Quantitative Methods — materials",
+    "objectID": "teaching/casa0007/index.html",
+    "href": "teaching/casa0007/index.html",
+    "title": "CASA0007 Quantitative Methods",
     "section": "",
-    "text": "Working repository of materials related to CASA0007 Quantitative Methods, a postgraduate methods module I teach at UCL’s Bartlett Centre for Advanced Spatial Analysis.\n\nOpen the site →\nSource on GitHub"
+    "text": "CASA0007 Quantitative Methods is a postgraduate methods module at UCL’s Bartlett Centre for Advanced Spatial Analysis. It runs from exploratory data analysis and hypothesis testing through regression, multilevel models and GLMs to dimensionality reduction and clustering, with practicals in R and Python.\n\nOpen the module site →\nSource on GitHub\n\n\n\n\n\n\n\nThis is a copy of the module site, rendered from the course repository. The main copy is at bea-taylor.com/Quant_Methods."
   }
 ]

@@ -1099,12 +1099,16 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
       if (left === 0) clearInterval(timer);
     }, 1000);
   }
+  function arrive(slide) {
+    if (slide && slide.id === "break" && timer === null) start();
+  }
   function hook() {
-    // The countdown starts when the break slide comes up, and keeps running if
-    // you step away from it; clicking the clock starts it again from 10:00.
-    Reveal.on("slidechanged", function (e) {
-      if (e.currentSlide.id === "break" && timer === null) start();
-    });
+    // The countdown starts when the break slide comes up - including when the
+    // deck is opened or reloaded straight onto it - and keeps running if you
+    // step away; clicking the clock starts it again from 10:00.
+    Reveal.on("slidechanged", function (e) { arrive(e.currentSlide); });
+    if (Reveal.isReady()) arrive(Reveal.getCurrentSlide());
+    else Reveal.on("ready", function (e) { arrive(e.currentSlide); });
     document.addEventListener("click", function (e) {
       if (e.target.id === "break-timer") start();
     });

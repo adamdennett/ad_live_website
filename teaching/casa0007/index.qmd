@@ -1,0 +1,24 @@
+---
+title: "CASA0007 Quantitative Methods"
+description: "The full 2026/27 module site: lectures, practicals and assessment for UCL CASA's postgraduate quantitative methods module."
+author: "Adam Dennett"
+date: "2026-09-28"
+categories: [teaching, R, Python, statistics, UCL]
+image: featured.png
+aliases:
+  - ../2025-10-casa0007-quantitative-methods/index.html
+---
+
+**CASA0007 Quantitative Methods** is a postgraduate methods module at UCL's
+Bartlett Centre for Advanced Spatial Analysis. It runs from exploratory data
+analysis and hypothesis testing through regression, multilevel models and GLMs
+to dimensionality reduction and clustering, with practicals in R and Python.
+
+- [Open the module site →](site/index.html)
+- [Source on GitHub](https://github.com/Bea-Taylor/Quant_Methods)
+
+::: {.callout-note appearance="simple"}
+This is a copy of the module site, rendered from the course repository. The
+main copy is at
+[bea-taylor.com/Quant_Methods](https://bea-taylor.com/Quant_Methods/).
+:::

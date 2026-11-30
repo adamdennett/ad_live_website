@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link href="../..//img/favicon.ico" rel="icon">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1d5e050edb13250d4f64432100cad504.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.27">
+
+  <meta name="author" content="Adam Dennett">
+  <title>Quantitative Methods – Exploratory Data Analysis #1</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-e3fc175b2ad73a9b2d590ac16d1e86f5.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<meta property="og:title" content="Exploratory Data Analysis #1 – Quantitative Methods">
+<meta property="og:description" content="Part 1 - describing what you have">
+<meta property="og:image" content="https://bea-taylor.com/quant_methods/sessions/week_EDA1/img/logo/full_sm.png">
+<meta property="og:site_name" content="Foundations">
+<meta property="og:locale" content="en_GB">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="title-slide" data-background-color="#4e3c56" data-background-image="../../img/web/title-slide.png" data-background-opacity="0.08" data-background-size="stretch" style="height:100%" class="center">
+
+<br>
+<br>
+
+<h1 class="title">Exploratory Data Analysis #1</h1>
+
+  <h3 style="opacity:0.8;" class="subtitle">Part 1 - describing what you have</h3>
+
+<p><span style="margin:0px; font-weight:700;" class="author">Adam Dennett</span> - a.dennett@ucl.ac.uk </p>
+
+<p style="opacity: 0.8">18 September 2026</p>
+
+<p style="opacity:0.8;">CASA0007 Quantitative Methods</p>
+
+</section>
+<section>
+<section id="this-week" class="title-slide slide level1 center">
+<h1>This week</h1>
+
+</section>
+<section id="understanding-and-describing-data" class="slide level2">
+<h2>Understanding and describing data</h2>
+<ul>
+<li>Quantitative methods describe the range of mathematical and statistical techniques we can apply to data in order that we can derive meaning from it</li>
+<li>Data may arrive in many different forms
+<ul>
+<li>spreadsheets of numbers</li>
+<li>pages of text</li>
+<li>ridges on a vinyl record</li>
+</ul></li>
+<li>Being able to identify the type of data you are dealing with will allow you to select the appropriate methods for making sense of it.</li>
+</ul>
+<aside class="notes">
+<p>This lecture focuses on understanding and describing data.</p>
+<p>Everything this week uses the dataset we will keep coming back to all term, so that by week 10 it is completely familiar.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="survey-before-you-build" class="slide level2 smaller">
+<h2>Survey before you build</h2>
+<p><a href="images/Why_EDA.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="images/Why_EDA.jpg" style="max-width:82%; max-height:82%; margin:auto; display:block;"></a></p>
+<div style="font-size:0.75em; text-align:center;">
+<p>Nobody pours concrete without surveying the ground first. The same logic applies to everything we do this term — <strong>the model is only ever as sound as what it is built on</strong>.</p>
+</div>
+</section>
+<section id="exploratory-data-analysis" class="slide level2">
+<h2>Exploratory data analysis</h2>
+<p>Survey before you build in statistics is more formally known as <strong>exploratory data analysis</strong> - we’ll cover it in two weeks.</p>
+<ul>
+<li class="fragment"><strong>This week — what have I actually got?</strong> What type is each variable, what shape does it take, where is its middle, how spread out is it, and what is odd or missing about it. All of it <em>descriptive</em>: statements about the data in front of us.</li>
+<li class="fragment"><strong>Next week — what lies behind it?</strong> The probability distributions those shapes are drawn from, how to transform data that misbehaves, and the harder question of whether your data represents anything at all.</li>
+</ul>
+<div class="fragment">
+<p>This week is deliberately the concrete one. Every single example comes from one real dataset, which we meet next.</p>
+</div>
+</section>
+<section id="learning-objectives" class="slide level2">
+<h2>Learning Objectives</h2>
+<p>By the end of this lecture you will:</p>
+<ol type="1">
+<li>Understand the four basic levels of measurement, and the finer statistical data types that build on them;</li>
+<li>Be able to describe a variable — its shape, its middle, and its spread — and know when each summary is trustworthy;</li>
+<li>Recognise missing values and outliers as information rather than nuisance;</li>
+<li>Know the course dataset well enough to start asking questions of it.</li>
+</ol>
+</section></section>
+<section>
+<section id="our-dataset-for-the-term" class="title-slide slide level1 center">
+<h1>Our dataset for the term</h1>
+
+</section>
+<section id="school-performance-in-england-202223" class="slide level2 smaller">
+<h2>School performance in England, 2022/23</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>Published every year by the <strong>Department for Education</strong></li>
+<li>A full census of every school in England — not a sample</li>
+<li>Hundreds of variables on attainment, pupil characteristics and school characteristics</li>
+<li>We will use it in almost every week of this course <strong>Terminology</strong></li>
+<li><strong>GCSE</strong> - The exam everyone takes at age 16</li>
+<li><strong>Ofsted</strong> - the Government Office for Standards in Education (quality assurance - they grade schools on how good they are)</li>
+<li><strong>Academy</strong> - A type of state school outside of local authority control</li>
+<li><strong>Maintained</strong> - A type of state school run by the local authority</li>
+<li><strong>Attainment 8</strong> and <strong>Progress 8</strong> - Overall GCSE exam scores bundled together into a single exam performance metric</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Schools with a KS4 result</td>
+<td style="text-align: right;">4,631</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Of which state-run</td>
+<td style="text-align: right;">3,250</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Variables in the full release</td>
+<td style="text-align: right;">700+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Local authorities covered</td>
+<td style="text-align: right;">153</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div></div>
+<div class="footer">
+<p>DfE: <a href="https://www.compare-school-performance.service.gov.uk/download-data" class="uri">https://www.compare-school-performance.service.gov.uk/download-data</a></p>
+</div>
+</section>
+<section id="what-a-row-actually-looks-like" class="slide level2 smaller">
+<h2>What a row actually looks like</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top" style="width:100%;">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 7%">
+<col style="width: 20%">
+<col style="width: 6%">
+<col style="width: 12%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">School</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Ofsted</th>
+<th style="text-align: right;">Pupils</th>
+<th style="text-align: right;">Attainment 8</th>
+<th style="text-align: right;">% disadvantaged</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">King’s School</td>
+<td style="text-align: left;">Academy</td>
+<td style="text-align: left;">Good</td>
+<td style="text-align: right;">789</td>
+<td style="text-align: right;">54.3</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Portslade Aldridge Community Academy</td>
+<td style="text-align: left;">Academy</td>
+<td style="text-align: left;">Good</td>
+<td style="text-align: right;">953</td>
+<td style="text-align: right;">44.8</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brighton Aldridge Community Academy</td>
+<td style="text-align: left;">Academy</td>
+<td style="text-align: left;">Requires improvement</td>
+<td style="text-align: right;">838</td>
+<td style="text-align: right;">36.2</td>
+<td style="text-align: right;">45</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>Every row is a <strong>school</strong>. Remember that — it matters later.</li>
+<li>We are never looking at individual pupils in this dataset.</li>
+</ul>
+<aside class="notes">
+<p>Stress the unit of observation. Almost every mistake students make with this data comes from forgetting that a row is a school, not a child.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="attainment-8-our-main-outcome-variable" class="slide level2">
+<h2>Attainment 8 — our main outcome variable</h2>
+<ul>
+<li>Sums each pupil’s grades across <strong>8 GCSEs</strong></li>
+<li>Maths counted twice, English often twice</li>
+<li>Maximum possible score is <strong>90</strong>; 40 is roughly a “standard pass” average</li>
+<li>Averaged across all Year 11 pupils to give a <strong>school-level</strong> score</li>
+</ul>
+<div class="fragment">
+<p>It is a <em>raw</em> score. It takes no account of who a school admits — which is exactly the problem we spend weeks 6 to 8 solving.</p>
+</div>
+</section></section>
+<section>
+<section id="data-types" class="title-slide slide level1 center">
+<h1>Data types</h1>
+
+</section>
+<section id="four-levels-of-measurements" class="slide level2">
+<h2>Four levels of measurements</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 49%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 14%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: center;">Nominal</th>
+<th style="text-align: center;">Ordinal</th>
+<th style="text-align: center;">Interval</th>
+<th style="text-align: center;">Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Categorizes and labels variables</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+</tr>
+<tr class="even">
+<td>Ranks categories in order</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+</tr>
+<tr class="odd">
+<td>Has known, equal intervals</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✔</td>
+<td style="text-align: center;">✔</td>
+</tr>
+<tr class="even">
+<td>Has a true or meaningful zero</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">✔</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Developed by psychologist Stanley Smith Stevens (1906 - 1973)</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>This is the classic starting point, and it is where most courses stop.</li>
+<li>We will start with this - but extend it later</li>
+</ul>
+</div>
+</section>
+<section id="nominal" class="slide level2 smaller">
+<h2>Nominal</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<ul>
+<li>Differentiates items based only on names; no order between them</li>
+<li>Also called <strong>categorical data</strong></li>
+<li>What can be said about them?
+<ul>
+<li><span class="emoji" data-emoji="white_check_mark">✅</span><em>Equality</em>: an Academy is not a Special school</li>
+<li><span class="emoji" data-emoji="white_check_mark">✅</span><em>Mode</em>: the most common category</li>
+</ul></li>
+</ul>
+<p><em>In our data:</em> school type, religious character, region, admissions policy.</p>
+</div><div class="column" style="width:58%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/nominal-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="EDA1_lecture_files/figure-html/nominal-plot-1.png" width="537"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span style="font-size:0.7em;">The bars can be reordered freely — there is no natural order here</span></p>
+</div></div>
+</section>
+<section id="ordinal" class="slide level2 smaller">
+<h2>Ordinal</h2>
+<div class="columns">
+<div class="column" style="width:42%;">
+<ul>
+<li>Allow for rank order, but not the relative degree of difference</li>
+<li>What can be said about them?
+<ul>
+<li><span class="emoji" data-emoji="white_check_mark">✅</span> Equality; mode</li>
+<li><span class="emoji" data-emoji="white_check_mark">✅</span> Median: middle-ranked item</li>
+<li><span class="emoji" data-emoji="x">❌</span> Differences between two levels; arithmetic mean</li>
+</ul></li>
+<li>Ordinal can be sub-divided into <em>weak</em> (Amazon star ratings on a product) and <em>strong</em> (1st, 2nd, 3rd finisher in a race)</li>
+</ul>
+<p><em>In our data:</em> <strong>Ofsted rating</strong>.</p>
+</div><div class="column" style="width:58%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/ordinal-plot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="EDA1_lecture_files/figure-html/ordinal-plot-1.png" width="537"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span style="font-size:0.7em;">The order cannot be shuffled — but is Good → Outstanding the same size a step as Requires improvement → Good?</span></p>
+</div></div>
+</section>
+<section id="interval-and-ratio" class="slide level2">
+<h2>Interval and ratio</h2>
+<p><strong>Interval</strong> — differences are meaningful, but the <strong>zero is arbitrary</strong></p>
+<ul>
+<li>100°C is <strong>not</strong> twice as hot as 50°C</li>
+<li><em>In our data:</em> the <strong>date of the last Ofsted inspection</strong>. 2015 → 2018 is the same gap as 2018 → 2021, but “year zero” is a convention.</li>
+</ul>
+<div class="fragment">
+<p><strong>Ratio</strong> — a true, non-arbitrary zero, so ratios are meaningful</p>
+<ul>
+<li><span class="emoji" data-emoji="white_check_mark">✅</span> Equality, mode, median, arithmetic mean, <strong>and ratio</strong></li>
+<li><em>In our data:</em> <strong>pupils on roll</strong>, <strong>Attainment 8</strong>, <strong>% disadvantaged</strong>. A school with 1,200 pupils really does have twice as many as one with 600.</li>
+</ul>
+</div>
+</section>
+<section id="confusing-ratios-progress-8" class="slide level2 smaller">
+<h2>Confusing Ratios: Progress 8</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><strong>Progress 8</strong> compares the progress pupils made with similar pupils nationally, each year.</p>
+<ul>
+<li>Zero means “average expected progress” - sits in the middle</li>
+<li>Positive is more, negative is less The zero is <strong>meaningful</strong>. So is it ratio data? <strong>No.</strong></li>
+<li>King’s scores 0.57 and Blatchington Mill 0.03 — a ratio of <strong>19:1</strong>.</li>
+<li>Not 19 times the progress!</li>
+<li>And Longhill is <strong>negative</strong>, so no ratio is possible at all.</li>
+</ul>
+</div><div class="column" style="width:60%;">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/p8-ratio-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img data-src="EDA1_lecture_files/figure-html/p8-ratio-1.png" width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p>Same ten Brighton schools on both panels. Left: bars start at a true zero, so “school A has 1.1 times the attainment of school B” is a sensible sentence. Right: bars straddle zero, so the same sentence is meaningless.</p>
+<p>This is the slide that stops students assuming “has a zero” means “ratio”. P8MEA appears again later under real-valued additive, where its symmetry rather than its zero is the point.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="data-types---extended" class="title-slide slide level1 center">
+<h1>Data types - extended</h1>
+<!-- ## Why four levels are not enough -->
+<!-- Stevens tells us which **operations** are permitted. It does not tell us which -->
+<!-- **distribution** a variable follows, or which **model** to fit. -->
+<!-- . . . -->
+<!-- Take two variables from our data. Both are on a **ratio** scale — both have a -->
+<!-- true zero, both support ratios: -->
+<!-- | | Pupils on roll | % of sessions missed | -->
+<!-- |---|---|---| -->
+<!-- | Values | whole numbers | continuous | -->
+<!-- | Can be negative? | no | no | -->
+<!-- | Upper limit | none in principle | 100 | -->
+<!-- | Typical value | ~1,050 | ~9 | -->
+<!-- . . . -->
+<!-- Stevens says these are the same kind of thing. Let's look at them. -->
+<!-- ## Two ratio variables, two different shapes {.smaller} -->
+<!-- ```{r} -->
+<!-- #| label: two-shapes -->
+<!-- #| echo: false -->
+<!-- #| message: false -->
+<!-- #| warning: false -->
+<!-- #| fig-width: 10 -->
+<!-- #| fig-height: 4.0 -->
+<!-- #| fig-align: center -->
+<!-- two <- schools_mainstream |> filter(!is.na(TOTPUPS), !is.na(PERCTOT)) -->
+<!-- skw <- function(x) mean((x - mean(x))^3) / sd(x)^3 -->
+<!-- shape_panel <- function(d, v, fill_col, ttl, ylab) { -->
+<!--   x <- d[[v]] -->
+<!--   ggplot(d, aes(x = .data[[v]])) + -->
+<!--     geom_histogram(aes(y = after_stat(density)), bins = 35, -->
+<!--                    fill = fill_col, alpha = 0.4) + -->
+<!--     geom_density(colour = fill_col, linewidth = 1) + -->
+<!--     geom_vline(xintercept = mean(x), colour = casa_pink, linewidth = 1) + -->
+<!--     geom_vline(xintercept = median(x), colour = "black", -->
+<!--                linetype = "dashed", linewidth = 0.8) + -->
+<!--     labs(title = paste0(ttl, "  (skew ", sprintf("%.2f", skw(x)), ")"), -->
+<!--          subtitle = paste0("mean ", sprintf("%.1f", mean(x)), -->
+<!--                            " | median ", sprintf("%.1f", median(x))), -->
+<!--          x = NULL, y = ylab) + -->
+<!--     theme_minimal(base_size = 13) + -->
+<!--     theme(axis.text.y = element_blank(), -->
+<!--           plot.subtitle = element_text(size = 9, colour = "grey30")) -->
+<!-- } -->
+<!-- t1 <- shape_panel(two, "TOTPUPS", casa_purple, "Pupils on roll", "Density") -->
+<!-- t2 <- shape_panel(two, "PERCTOT", casa_teal, "% sessions missed", NULL) -->
+<!-- patchwork::wrap_plots(t1, t2, nrow = 1) -->
+<!-- ``` -->
+<!-- ::: {.incremental} -->
+<!-- - Left: roughly symmetric, a lump in the middle with tails either side -->
+<!-- - Right: a hard floor near zero and a long tail to the right — **skewed** -->
+<!-- - **Skew** measures that asymmetry — it is built from *cubed* deviations from the mean, so unlike variance it keeps the sign and can tell you *which* tail is longer. 0 is symmetric, positive means a right tail -->
+<!-- - Note where the mean sits relative to the median in each panel -->
+<!-- ::: -->
+<!-- . . . -->
+<!-- Same level of measurement. Different shapes, different distributions, and -->
+<!-- different models. Stevens cannot see the difference — so we need something -->
+<!-- more specific. -->
+</section>
+<section id="simple-statistical-data-types" class="slide level2 smaller">
+<h2>Simple statistical data types</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data type</th>
+<th>Possible values</th>
+<th style="text-align: center;">Level of measurement</th>
+<th>Common distributions</th>
+<th>Common model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>binary</strong></td>
+<td>0, 1</td>
+<td style="text-align: center;">nominal</td>
+<td>Bernoulli</td>
+<td>logistic, probit</td>
+</tr>
+<tr class="even">
+<td><strong>categorical</strong></td>
+<td>“name1” … “nameK”</td>
+<td style="text-align: center;">nominal</td>
+<td>categorical</td>
+<td>multinomial logit / probit</td>
+</tr>
+<tr class="odd">
+<td><strong>ordinal</strong></td>
+<td>ordered categories</td>
+<td style="text-align: center;">ordinal</td>
+<td>categorical</td>
+<td>ordered logit / probit</td>
+</tr>
+<tr class="even">
+<td><strong>binomial</strong></td>
+<td>0, 1, …, N</td>
+<td style="text-align: center;">interval</td>
+<td>binomial, beta-binomial</td>
+<td>binomial regression</td>
+</tr>
+<tr class="odd">
+<td><strong>real-valued additive</strong></td>
+<td>any real number</td>
+<td style="text-align: center;">interval</td>
+<td>normal — symmetric</td>
+<td>standard linear regression</td>
+</tr>
+<tr class="even">
+<td><strong>count</strong></td>
+<td>0, 1, 2, …</td>
+<td style="text-align: center;">ratio</td>
+<td>Poisson, negative binomial</td>
+<td>Poisson / neg. binomial regression</td>
+</tr>
+<tr class="odd">
+<td><strong>real-valued multiplicative</strong></td>
+<td>positive real</td>
+<td style="text-align: center;">ratio</td>
+<td>log-normal, gamma, exponential — skewed</td>
+<td>GLM with a logarithmic link</td>
+</tr>
+</tbody>
+</table>
+<p><span style="font-size:0.5em; color:#666;">Adapted from <a href="https://en.wikipedia.org/wiki/Statistical_data_type">Statistical data type</a>, Wikipedia (CC BY-SA)</span></p>
+<aside class="notes">
+<p>The two columns worth dwelling on are the last two. The whole point of this table is that the data type determines the distribution, and the distribution determines the model. Everything in weeks 5 to 10 is an instance of this.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="every-one-of-these-is-in-our-dataset" class="slide level2 smaller">
+<h2>Every one of these is in our dataset</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 25%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Data type</th>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">binary</td>
+<td style="text-align: left;">single sex / mixed</td>
+<td style="text-align: left;">Is the school single sex?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">categorical</td>
+<td style="text-align: left;">MINORGROUP</td>
+<td style="text-align: left;">School type</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ordinal</td>
+<td style="text-align: left;">OFSTEDRATING</td>
+<td style="text-align: left;">Ofsted rating</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">binomial</td>
+<td style="text-align: left;">TFSM6CLA1A out of TPUP</td>
+<td style="text-align: left;">Disadvantaged pupils out of the cohort</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">real-valued additive</td>
+<td style="text-align: left;">P8MEA</td>
+<td style="text-align: left;">Progress 8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">count</td>
+<td style="text-align: left;">TOTPUPS</td>
+<td style="text-align: left;">Pupils on roll</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">real-valued multiplicative</td>
+<td style="text-align: left;">PERCTOT</td>
+<td style="text-align: left;">% of sessions missed</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>Bea will explain more about distributions next week</li>
+<li>And We will meet the model in the right-hand column of the previous slide for almost all of these before the course ends.</li>
+</ul>
+</section>
+<section id="and-your-computer-will-represent-them-too" class="slide level2 smaller">
+<h2>And your computer will represent them too</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Statistical type</th>
+<th>Programming type</th>
+<th>In R</th>
+<th>In Python / pandas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>real-valued (interval or ratio)</td>
+<td>floating point</td>
+<td><code>numeric</code> / <code>double</code></td>
+<td><code>float64</code></td>
+</tr>
+<tr class="even">
+<td>count</td>
+<td>integer</td>
+<td><code>integer</code></td>
+<td><code>int64</code></td>
+</tr>
+<tr class="odd">
+<td>binary</td>
+<td>Boolean</td>
+<td><code>logical</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr class="even">
+<td>categorical</td>
+<td>enumerated type</td>
+<td><code>factor</code></td>
+<td><code>category</code></td>
+</tr>
+<tr class="odd">
+<td>ordinal</td>
+<td>ordered enumerated type</td>
+<td><code>ordered factor</code></td>
+<td><code>Categorical(ordered=True)</code></td>
+</tr>
+<tr class="even">
+<td>random vector</td>
+<td>list or array</td>
+<td><code>vector</code></td>
+<td><code>ndarray</code> / <code>Series</code></td>
+</tr>
+<tr class="odd">
+<td>random matrix</td>
+<td>two-dimensional array</td>
+<td><code>matrix</code></td>
+<td>2-D <code>ndarray</code></td>
+</tr>
+</tbody>
+</table>
+<p><span style="font-size:0.5em; color:#666;">Left two columns adapted from <a href="https://en.wikipedia.org/wiki/Statistical_data_type">Statistical data type</a>, Wikipedia (CC BY-SA)</span></p>
+</section>
+<section id="a-data-encoding-warning" class="slide level2 smaller">
+<h2>A Data Encoding Warning</h2>
+<ul>
+<li>Ofsted rating is ORDINAL</li>
+<li>If we store it as {Special Measures:1, …, Outstanding:5}, is it ORDINAL, or INTERVAL?</li>
+</ul>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">school_id</th>
+<th style="text-align: right;">region</th>
+<th style="text-align: right;">ofsted</th>
+<th style="text-align: right;">parent_survey</th>
+<th style="text-align: right;">attainment8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">101248</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">51.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">101319</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">43.8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">101422</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">58.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">101507</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">37.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">101663</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">46.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="font-size:0.8em;">
+<p><code>region</code> is a <strong>nominal</strong> code. <code>ofsted</code> and <code>parent_survey</code> are <strong>ordinal</strong> codes. <code>school_id</code> is a <strong>label</strong>. Only <code>attainment8</code> is a measurement.</p>
+</div>
+<div class="fragment">
+<div style="font-size:0.95em;">
+<p><strong>Five numeric columns. One number.</strong></p>
+<p>Still ordinal. Storing something as a number does not make the gaps equal — and nothing in the file will tell you which is which.</p>
+</div>
+</div>
+</section>
+<section id="and-this-is-a-common-analysis-error" class="slide level2">
+<h2>…and this is a common analysis error</h2>
+<ul>
+<li class="fragment">Categorical or ordinal data often arrives <strong>already coded as numbers</strong></li>
+<li class="fragment">Software cannot tell. <code>read_csv</code> sees 1, 2, 3, 4, 5 and hands you a numeric column</li>
+<li class="fragment"><strong>Nothing errors.</strong> Every summary works. Every model runs.</li>
+<li class="fragment">So people put it into a regression as a continuous predictor and report “each additional unit of Ofsted is worth <em>x</em> points”</li>
+</ul>
+</section></section>
+<section>
+<section id="descriptive-statistics-the-middle-and-the-spread" class="title-slide slide level1 center">
+<h1>Descriptive statistics: the middle and the spread</h1>
+
+</section>
+<section id="key-metrics" class="slide level2 smaller">
+<h2>Key metrics</h2>
+<p><strong>Attainment 8 across all English schools</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Schools (n)</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">Std. dev.</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4,631</td>
+<td style="text-align: right;">39.8</td>
+<td style="text-align: right;">43.6</td>
+<td style="text-align: right;">17.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">87.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>Finding the size, edges and middle of the data gives us a rough sense of what we are dealing with and can be a useful short-hand. An important first step.</li>
+</ul>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>Quantity (count)</li>
+<li>The middle (mean, median, mode)</li>
+<li>The spread (minximum, maximum, standard deviation)</li>
+</ul>
+</div><div class="column" style="width:55%;">
+<ul>
+<li><strong>Mean</strong> — add everything up, divide by how many</li>
+<li><strong>Median</strong> — line them all up, take the middle one</li>
+<li><strong>Mode</strong> — the most common value</li>
+</ul>
+</div></div>
+<ul>
+<li>However, in data analysis terms, this would be the statistical equivalent of preparing some food by only looking at your shopping list of ingredients!</li>
+</ul>
+</section></section>
+<section>
+<section id="descriptive-statistics---visualisation" class="title-slide slide level1 center">
+<h1>Descriptive statistics - Visualisation</h1>
+<p><a href="images/Why_EDA2.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img data-src="images/Why_EDA2.jpg" style="max-width:70%; max-height:70%; margin:auto;"></a></p>
+</section>
+<section id="visualising-your-data---frequency-distributions" class="slide level2 smaller">
+<h2>Visualising Your Data - Frequency Distributions</h2>
+<div style="font-size:0.8em;">
+<p>A <strong>frequency distribution</strong> lets you see the full shape of your data - and all of it’s quirks.</p>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/what-is-a-distribution-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img data-src="EDA1_lecture_files/figure-html/what-is-a-distribution-1.png" class="quarto-figure quarto-figure-center" width="1056"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">The <strong>histogram</strong> is the workhorse: bin the values (any size bin you like), count how many land in each bin</li>
+<li class="fragment">The smooth curve is the same information with the bins taken away - <strong>More Next week</strong></li>
+<li class="fragment">Almost everything else in this course starts by asking what shape (<em>Frequency Distribution</em>) a variable has</li>
+</ul>
+</section>
+<section id="a-boxplot-is-a-summarised-histogram" class="slide level2 smaller">
+<h2>A boxplot is a summarised histogram</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/hist-to-boxplot-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img data-src="EDA1_lecture_files/figure-html/hist-to-boxplot-1.png" class="quarto-figure quarto-figure-center" width="912"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">A <strong>boxplot</strong> or a <em>box and whisker</em> plot - same data, same axis. The dashed lines are the <strong>quartiles</strong></li>
+<li class="fragment">The <strong>box</strong> holds the middle 50% of schools (the <strong>inter-quartile range or IQR)</strong>; the line inside it is the <strong>median</strong></li>
+<li class="fragment">The <strong>whiskers</strong> reach the furthest point within 1.5 × the box width; anything beyond it (the dots) are known as <strong>outliers</strong> - more later</li>
+<li class="fragment">A boxplot is a histogram with the shape thrown away and <strong>five numbers kept</strong></li>
+</ul>
+<aside class="notes">
+<p>Which is the trade. You lose the shape entirely - a boxplot cannot show you two humps - but you gain the ability to put many of them side by side, which we do later in this lecture.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="four-ways-to-draw-the-same-distribution" class="slide level2 smaller">
+<h2>Four ways to draw the same distribution</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/four-views-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img data-src="EDA1_lecture_files/figure-html/four-views-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="font-size:0.8em;">
+<p>The same 4,631 schools and the same Attainment 8 scores, four times over. <strong>Three of these show you that the data has more than one hump. One of them does not.</strong></p>
+</div>
+</section>
+<section id="what-each-one-keeps-and-what-it-throws-away" class="slide level2 smaller">
+<h2>What each one keeps, and what it throws away</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>What it shows you</th>
+<th>What it hides</th>
+<th>Reach for it when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Histogram</strong></td>
+<td>the full shape, every bump and gap</td>
+<td>no summary statistics marked</td>
+<td>exploring <strong>one</strong> variable properly</td>
+</tr>
+<tr class="even">
+<td><strong>Boxplot</strong></td>
+<td>median, quartiles, outliers — five numbers</td>
+<td><strong>the shape, completely</strong></td>
+<td>comparing <strong>many</strong> groups at once</td>
+</tr>
+<tr class="odd">
+<td><strong>Violin</strong></td>
+<td>the full shape, mirrored</td>
+<td>individual points, and how many there are</td>
+<td>comparing a <strong>few</strong> groups where shape matters</td>
+</tr>
+<tr class="even">
+<td><strong>Raincloud</strong></td>
+<td>shape, summary <strong>and</strong> every observation</td>
+<td>gets crowded fast</td>
+<td>one or two groups, when you want to show everything</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<div style="font-size:0.9em;">
+<p>All four are answering the same question — <em>how many observations fall where?</em> They differ only in how much they summarise before they show you.</p>
+</div>
+<div style="background-color:#2e6260; color:white; padding:8px; border-radius:5px; font-size:0.82em;">
+<p><strong>The boxplot on the last slide looked perfectly ordinary.</strong> The data it was drawn from has three separate humps — special schools, independent schools and mainstream schools, piled on top of each other. A boxplot will never tell you that. <strong>Always look at the shape before you summarise it.</strong></p>
+</div>
+<aside class="notes">
+<p>The three humps are at roughly 2.5, 21 and 45 on the Attainment 8 scale, and they correspond to special schools, independent schools and mainstream schools respectively. Worth naming out loud - it connects straight back to the population-versus-sample slides earlier, where we filtered exactly these groups out.</p>
+<p>If anyone asks why the violin looks symmetric: it is the same density drawn twice, mirrored. It carries no more information than half of it would.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section>
+<section id="count-data" class="slide level2 smaller">
+<h2>Count Data</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/type-count-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img data-src="EDA1_lecture_files/figure-html/type-count-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="font-size:0.78em;">
+<p>Five counts, one axis. Each <strong>cloud</strong> is the distribution, the <strong>box</strong> the quartiles, the <strong>rain</strong> below it the schools themselves.</p>
+</div>
+</section>
+<section id="count-data-1" class="slide level2 smaller">
+<h2>Count Data</h2>
+<ul>
+<li>Whole numbers, never negative, no upper limit in principle</li>
+<li>A mean of 1085 pupils is meaningful; a school with 1,204.7 pupils is not</li>
+<li>Distribution: <strong>Poisson</strong> or <strong>negative binomial</strong>, not normal</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Now look at the bottom of that chart</li>
+<li><strong>Disadvantaged pupils</strong> (median 42) all but vanishes beside <strong>boys on roll</strong> (median 549)</li>
+<li>Same data type, same axis — and still not comparable</li>
+</ul>
+</div>
+<div class="fragment">
+<div style="background-color:#2e6260; color:white; padding:8px; border-radius:5px; font-size:0.82em;">
+<p><strong>Hold that thought.</strong> Is a school with 120 disadvantaged pupils more unusual than one with 900 boys on roll? You cannot answer that from this chart — the units are different and so are the spreads. Later today we fix it, by converting both to <strong>standard scores</strong>.</p>
+</div>
+</div>
+</section>
+<section id="binomial-data" class="slide level2 smaller">
+<h2>Binomial Data</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/type-binomial-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img data-src="EDA1_lecture_files/figure-html/type-binomial-1.png" class="quarto-figure quarto-figure-center" width="864"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>A count <strong>bounded above</strong> by the size of the cohort — it cannot exceed an upper ceiling <strong>N</strong> — e.g.&nbsp;a finite number of coin tosses, or children in a school</li>
+<li><strong>Each bar is a school’s ceiling.</strong> The teal part is the count; it can never spill past the end of its own bar</li>
+<li>Every school has a <em>different</em> ceiling, which is why the raw count tells you so little</li>
+<li>Distribution: <strong>binomial</strong>. This is why a percentage is the natural summary.</li>
+</ul>
+</section>
+<section id="real-valued-additive" class="slide level2 smaller">
+<h2>Real-valued additive</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/type-additive-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11"><img data-src="EDA1_lecture_files/figure-html/type-additive-1.png" class="quarto-figure quarto-figure-center" width="864"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>A real number can be placed anywhere on a line - i.e.&nbsp;can have a decimal</li>
+<li>Can be <strong>negative</strong>. Symmetric about its mean.</li>
+<li>Mean -0.018 (pink like), median -0.030 (black dotted) — almost identical</li>
+<li>Distribution: <strong>normal</strong>. Model: <strong>ordinary linear regression</strong> — weeks 6 and 7.</li>
+</ul>
+</section>
+<section id="real-valued-multiplicative" class="slide level2 smaller">
+<h2>Real-valued multiplicative</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/type-multiplicative-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12"><img data-src="EDA1_lecture_files/figure-html/type-multiplicative-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Strictly positive, and <strong>strongly skewed</strong> (mean and median very different) — most schools have few EAL pupils, a long tail have very many</li>
+<li>Both panels show the same percentages, the same mean and the same median. Only the <strong>spacing of the axis</strong> changes: equal distances now mean equal <strong><em>multiples</em></strong> rather than equal <em>amounts</em> (additive)</li>
+<li>On that spacing the distribution is very nearly symmetric, and the mean sits close to the middle of it</li>
+<li>This is not a trick. It is what the data type tells us to do — and it is exactly what we do in <strong>week 6</strong> when we fit a log-log model.</li>
+</ul>
+</section>
+<section id="real-valued-multiplicative-1" class="slide level2">
+<h2>Real-valued multiplicative</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/type-multiplicative-why-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13"><img data-src="EDA1_lecture_files/figure-html/type-multiplicative-why-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="font-size:0.78em;">
+<p>Six real schools, each with roughly <strong>twice</strong> the share of the one before. The jump from 3% to 6% and the jump from 48% to 96% are <em>the same size</em> — as multiples. A logarithmic axis is simply an axis that agrees.</p>
+</div>
+<div style="background-color:#2e6260; color:white; padding:8px; border-radius:5px; font-size:0.78em;">
+<p><strong>Next week.</strong> Bea takes this apart properly — exponentials, logarithms, and when to reach for them. For now, just notice that changing the <em>spacing</em> changed the <em>shape</em>.</p>
+</div>
+<aside class="notes">
+<p>If someone asks: the pink line is the ordinary arithmetic mean of the percentages, plotted at the same value on both panels. The natural centre of a multiplicative variable is really the geometric mean - exp of the mean of the logs - which lands closer to the median. Not worth opening up here, but it is the reason logged models are quoted as percentage changes.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="why-any-of-this-matters" class="slide level2 smaller">
+<h2>Why any of this matters</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 45%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If your outcome is…</th>
+<th>…the model you need is</th>
+<th>Covered in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>real-valued additive</td>
+<td>linear regression</td>
+<td>weeks 6, 7</td>
+</tr>
+<tr class="even">
+<td>real-valued multiplicative</td>
+<td>linear regression on logged data</td>
+<td>weeks 6, 7</td>
+</tr>
+<tr class="odd">
+<td>grouped / nested</td>
+<td>linear mixed effects</td>
+<td>week 8</td>
+</tr>
+<tr class="even">
+<td>binary</td>
+<td>logistic regression</td>
+<td>week 8</td>
+</tr>
+<tr class="odd">
+<td>ordinal</td>
+<td>ordered logistic regression</td>
+<td>week 8</td>
+</tr>
+<tr class="even">
+<td>count</td>
+<td>Poisson regression</td>
+<td>week 8</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<ul>
+<li><strong>Choosing the wrong one does not usually throw an error.</strong></li>
+<li>It quietly gives you a plausible, wrong answer.</li>
+<li>Knowing your data type is the defence.</li>
+</ul>
+</div>
+</section>
+<section id="attainment-8-across-all-english-schools-again" class="slide level2 smaller">
+<h2>Attainment 8 across all English schools (again)</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Schools (n)</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">Std. dev.</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">4,631</td>
+<td style="text-align: right;">39.8</td>
+<td style="text-align: right;">43.6</td>
+<td style="text-align: right;">17.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">87.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li class="fragment">Quantity: 4,631 schools</li>
+<li class="fragment">The middle: mean 39.8, median 43.6</li>
+<li class="fragment"><strong>The mean is <em>lower</em> than the median.</strong> Why?</li>
+</ul>
+<aside class="notes">
+<p>Do not resolve this yet — it is the hook for the visualisation section.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="so-why-is-the-mean-below-the-median" class="slide level2">
+<h2>So why is the mean below the median?</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/att8-hist-all-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14"><img data-src="EDA1_lecture_files/figure-html/att8-hist-all-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>One summary table told us mean &lt; median. <strong>One picture tells us why.</strong></li>
+<li>There is a whole second population of schools down at the left.</li>
+</ul>
+</section>
+<section id="the-same-data-split-by-school-type" class="slide level2">
+<h2>The same data, split by school type</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/att8-hist-bytype-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15"><img data-src="EDA1_lecture_files/figure-html/att8-hist-bytype-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Special schools</strong> educate pupils with significant special educational needs</li>
+<li>Attainment 8 was never designed to compare them with mainstream schools</li>
+</ul>
+</section>
+<section id="what-that-does-to-the-headline-number" class="slide level2 smaller">
+<h2>What that does to the headline number</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">School type</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">Std dev</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Special school</td>
+<td style="text-align: right;">585</td>
+<td style="text-align: right;">6.5</td>
+<td style="text-align: right;">4.7</td>
+<td style="text-align: right;">6.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">College</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">12.7</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">9.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Independent school</td>
+<td style="text-align: right;">783</td>
+<td style="text-align: right;">35.6</td>
+<td style="text-align: right;">35.9</td>
+<td style="text-align: right;">18.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Academy</td>
+<td style="text-align: right;">2600</td>
+<td style="text-align: right;">46.9</td>
+<td style="text-align: right;">45.8</td>
+<td style="text-align: right;">9.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Maintained school</td>
+<td style="text-align: right;">650</td>
+<td style="text-align: right;">46.9</td>
+<td style="text-align: right;">45.8</td>
+<td style="text-align: right;">7.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li class="fragment">Mixing these together produces a mean that describes <strong>no real school</strong></li>
+<li class="fragment">The fix is not statistical, it is <em>knowing what is in your data</em></li>
+<li class="fragment">From week 6 onwards we work with mainstream secondaries only — now you know why</li>
+</ul>
+</section>
+<section id="careful-we-have-just-changed-what-we-are-studying" class="slide level2">
+<h2>Careful — we have just changed what we are studying</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">School type</th>
+<th style="text-align: right;">Schools</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Dropped</td>
+<td style="text-align: left;">Independent school</td>
+<td style="text-align: right;">783</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dropped</td>
+<td style="text-align: left;">Special school</td>
+<td style="text-align: right;">585</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dropped</td>
+<td style="text-align: left;">College</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kept</td>
+<td style="text-align: left;">Academy</td>
+<td style="text-align: right;">2,600</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kept</td>
+<td style="text-align: left;">Maintained school</td>
+<td style="text-align: right;">650</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li class="fragment">We began with a <strong>population</strong>: every school in England with a KS4 result</li>
+<li class="fragment">Filtering to academies and maintained schools leaves a <strong>subset</strong> — or a <strong>sample</strong> and it is not a random one</li>
+<li class="fragment">Anything we now conclude is about <strong>mainstream state-funded secondaries</strong>, not “schools”</li>
+</ul>
+</section>
+<section id="dropping-cases-is-a-decision-not-a-technicality" class="slide level2 smaller">
+<h2>Dropping cases is a decision, not a technicality</h2>
+<ul>
+<li class="fragment"><strong>Special schools</strong> are excluded because Attainment 8 was never designed to describe them — defensible, but it removes the lowest-attaining pupils in the country from view</li>
+<li class="fragment"><strong>Independent schools</strong> are excluded because they sit outside the state system — also defensible, and it removes much of the top of the distribution</li>
+<li class="fragment">Neither group left by accident. <strong>We chose.</strong></li>
+</ul>
+<div class="fragment">
+<p>Recall the first slides: a sample only tells you about the population it was drawn from. The moment you filter, you have redefined that population — so say which one you mean.</p>
+<div style="background-color:#2e6260; color:white; padding:10px; border-radius:5px; font-size:0.85em;">
+<p><strong>Next week.</strong> Representative data, selection bias, and what happens to your conclusions when the cases you dropped are not like the ones you kept.</p>
+</div>
+<aside class="notes">
+<p>Worth saying out loud that this is the single most common unexamined step in student analyses: a filter applied early, for a good reason, and then never mentioned again in the write-up.</p>
+<p>The assessment asks them to justify their data choices — this is what that means in practice.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section>
+<section id="the-middle-is-not-enough" class="slide level2">
+<h2>The middle is not enough</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/same-mean-diff-spread-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16"><img data-src="EDA1_lecture_files/figure-html/same-mean-diff-spread-1.png" class="quarto-figure quarto-figure-center" width="864"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">The two means differ by <strong>0.04 of a point</strong> — for practical purposes, identical</li>
+<li class="fragment">The <strong>spread</strong> does not: academies are noticeably wider (more rain) - larger <strong>variance</strong></li>
+<li class="fragment">Report only the mean and these two look like the same story. They are not.</li>
+</ul>
+</section>
+<section id="variance-and-standard-deviation" class="slide level2 smaller">
+<h2>Variance and standard deviation</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><strong>Variance</strong> is the average squared distance from the mean: <span class="math display">\[\sigma^2 = \frac{\sum_{i=1}^{n} (y_i - \bar{y})^2}{n}\]</span> <span class="math inline">\(y_i\)</span> = value for any given school in our dataset</p>
+<p><span class="math inline">\(\bar{y}\)</span> = the average value across all schools</p>
+<p><strong>Standard deviation</strong> is its square root: <span class="math display">\[\sigma = \sqrt{\sigma^2}\]</span></p>
+<ul>
+<li>Squaring is what makes variance awkward to talk about:</li>
+<li>if <span class="math inline">\(y\)</span> is in GCSE points, the variance is in <strong>points²</strong>.</li>
+<li>The standard deviation is back in the original unit (GCSE points in this case), which is why we almost always report that instead.</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">School type</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Variance</th>
+<th style="text-align: right;">Std dev</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Academy</td>
+<td style="text-align: right;">46.87</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">9.65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maintained school</td>
+<td style="text-align: right;">46.91</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">7.94</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><span style="font-size:0.75em;">Same mean. The variance of academy scores is close to half again as large.</span></p>
+<p><span style="font-size:0.75em;">Squaring also means <strong>outliers count heavily</strong> — a school 30 points from the mean contributes 900, not 30.</span></p>
+</div></div>
+</section>
+<section id="spread-across-all-four-school-types" class="slide level2 smaller">
+<h2>Spread across all four school types</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/spread-all-types-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17"><img data-src="EDA1_lecture_files/figure-html/spread-all-types-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">The <strong>box</strong> gives you the median, the quartiles and the outliers</li>
+<li class="fragment">The <strong>width of the violin</strong> is proportional to how many schools are in that group — a boxplot alone would hide that</li>
+<li class="fragment">Independent schools: widest spread by far (sd 18.9), and the only group where the box spans more than 30 points</li>
+</ul>
+</section>
+<section id="when-is-the-mean-a-good-summary" class="slide level2 smaller">
+<h2>When is the mean a good summary?</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/mean-usefulness-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="EDA1_lecture_files/figure-html/mean-usefulness-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">Mean a better summary when variance is small and distribution normal</li>
+<li class="fragment">If the data are roughly normal, about <strong>two thirds</strong> of observations sit inside the shaded band</li>
+<li class="fragment">For maintained schools that band is ~16 points wide — the mean tells you a lot</li>
+<li class="fragment">For independent schools it is ~38 points — more than a third of the whole 0–90 scale</li>
+<li class="fragment"><strong>Same statistic. Very different amount of information.</strong></li>
+</ul>
+<div class="fragment">
+<div style="background-color:#2e6260; color:white; padding:8px; border-radius:5px; font-size:0.8em;">
+<p><strong>We are borrowing something here.</strong> “Roughly normal” and “about two thirds” are properties of a specific distribution that we have not defined. Next week Bea makes both precise — for now, take the two-thirds rule on trust and notice what it buys you.</p>
+</div>
+</div>
+</section>
+<section id="a-mean-without-a-spread-is-half-a-number" class="slide level2 smaller">
+<h2>A mean without a spread is half a number</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/mean-describes-whom-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img data-src="EDA1_lecture_files/figure-html/mean-describes-whom-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">Same window, same width, three very different answers</li>
+<li class="fragment">A large standard deviation means individual cases sit far from the mean, so the mean describes <strong>no one in particular</strong> — for independent schools it speaks for fewer than one school in five</li>
+<li class="fragment">A small standard deviation means the mean is a good stand-in for a typical case</li>
+<li class="fragment">This is why you should never report a mean on its own</li>
+</ul>
+<aside class="notes">
+<p>The caveat to state out loud: the two-thirds rule assumes roughly normal data. For the skewed variables we saw earlier the mean is a questionable choice in the first place, which is why we looked at the shape before computing anything.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="counts-rates-and-the-denominator" class="slide level2 smaller">
+<h2>Counts, rates and the denominator</h2>
+<p>A <strong>count</strong> answers “how many?” — and mostly tells you how big the place is.</p>
+<p>A <strong>rate</strong> divides that count by something that makes it comparable:</p>
+<p><span class="math display">\[\text{rate} = \frac{\text{numerator}}{\text{denominator}}\]</span></p>
+<ul>
+<li class="fragment">The <strong>numerator</strong> is what you are counting — disadvantaged pupils in a school</li>
+<li class="fragment">The <strong>denominator</strong> is what you are counting it <em>out of</em> — all pupils in that school’s cohort</li>
+<li class="fragment">Our data ships both: <code>TFSM6CLA1A</code> is the count, <code>TPUP</code> is the denominator, and <code>PTFSM6CLA1A</code> is the rate they produce</li>
+</ul>
+<div class="fragment">
+<p>Choosing the denominator is a <strong>decision about what you mean</strong>, not an administrative detail. Per pupil, per school, per head of population and per square kilometre answer different questions.</p>
+</div>
+</section>
+<section id="big-schools-have-big-numbers" class="slide level2 smaller">
+<h2>Big schools have big numbers</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/counts-vs-rates-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img data-src="EDA1_lecture_files/figure-html/counts-vs-rates-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>The left panel is a <strong>strong</strong> relationship that tells you nothing: big schools have more of everything</li>
+<li>The right panel divides by size, and the relationship all but vanishes</li>
+<li>Raw counts mostly measure <strong>how big a place is</strong>. Almost always, you want a rate.</li>
+<li>A rate removes the effect of <strong>size</strong>. It does not make different variables comparable with <em>each other</em> — a percentage and a head-count still live on different scales. That needs one more step.</li>
+</ul>
+<aside class="notes">
+<p>The most common mistake in student data journalism. One slide is enough to inoculate against it, and it pays off again in week 6.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="comparing-things-measured-on-different-scales" class="slide level2 smaller">
+<h2>Comparing things measured on different scales</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Std dev</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Attainment 8</td>
+<td style="text-align: right;">46.9</td>
+<td style="text-align: right;">9.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">% sessions missed</td>
+<td style="text-align: right;">9.2</td>
+<td style="text-align: right;">2.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">% disadvantaged</td>
+<td style="text-align: right;">26.7</td>
+<td style="text-align: right;">14.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">% low prior attainment</td>
+<td style="text-align: right;">22.2</td>
+<td style="text-align: right;">10.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pupils on roll</td>
+<td style="text-align: right;">1085.2</td>
+<td style="text-align: right;">397.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="fragment">
+<p>A school is 3 points above average on Attainment 8 and 300 pupils above average in size. <strong>Which is the more unusual?</strong> On the raw numbers the question is meaningless — the units are different.</p>
+</div>
+</section>
+<section id="the-standard-score-z-score" class="slide level2">
+<h2>The standard score (z-score)</h2>
+<p><span class="math display">\[z = \frac{x - \bar{x}}{\sigma}\]</span></p>
+<p>Subtract the mean, divide by the standard deviation.</p>
+<ul>
+<li class="fragment">The result is measured in <strong>standard deviations</strong>, so every variable lands on the same scale</li>
+<li class="fragment"><span class="math inline">\(z = 0\)</span> is exactly average, <span class="math inline">\(z = +1\)</span> is one standard deviation above, and the sign gives the direction</li>
+<li class="fragment">After standardising, every variable has mean 0 and standard deviation 1</li>
+</ul>
+<div class="fragment">
+<div style="background-color:#2e6260; color:white; padding:10px; border-radius:5px; font-size:0.85em;">
+<p><strong>Weeks 9 and 10</strong> standardise every variable before PCA and clustering — otherwise “pupils on roll”, with a standard deviation of 398, would drown out “% sessions missed”, with a standard deviation of 2.6.</p>
+</div>
+</div>
+</section>
+<section id="one-school-five-variables" class="slide level2 smaller">
+<h2>One school, five variables</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/z-profile-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img data-src="EDA1_lecture_files/figure-html/z-profile-1.png" class="quarto-figure quarto-figure-center" width="960"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">Five variables, five different units, <strong>one readable picture</strong></li>
+<li class="fragment">Two schools three miles apart in Brighton, with mirror-image profiles</li>
+<li class="fragment">Longhill sits well above average on absence and below it on attainment — while its disadvantage is only just above average</li>
+<li class="fragment">That contrast is the question weeks 6 to 8 spend three weeks answering</li>
+</ul>
+</section></section>
+<section>
+<section id="special-values-null-and-outliers" class="title-slide slide level1 center">
+<h1>Special values: null and outliers</h1>
+
+</section>
+<section id="null-values" class="slide level2 smaller">
+<h2><em>Null</em> values</h2>
+<ul>
+<li>Representing the absence of data or an unknown value</li>
+<li>Different from <em>zero</em> or <em>a blank space</em></li>
+<li>Null values should be excluded before computing mean or std</li>
+</ul>
+<p>The DfE does not leave blanks — it publishes <strong>codes</strong>:</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 59%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>SUPP</code></td>
+<td>Suppressed, because the number of pupils is too small to publish safely</td>
+</tr>
+<tr class="even">
+<td><code>NP</code></td>
+<td>Not published</td>
+</tr>
+<tr class="odd">
+<td><code>NE</code></td>
+<td>No entries</td>
+</tr>
+<tr class="even">
+<td><code>LOWCOV</code></td>
+<td>Low coverage — too few pupils for a reliable figure</td>
+</tr>
+<tr class="odd">
+<td><code>NEW</code></td>
+<td>School too new to have results</td>
+</tr>
+</tbody>
+</table>
+<div class="fragment">
+<p><code>SUPP</code> is <strong>disclosure control</strong>, not an error. A missing value here tells you the school is small — which is information, and it is not missing at random.</p>
+<aside class="notes">
+<p>This is the single most useful practical thing in the lecture. It is also exactly what the na_values list in the practicals is doing.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section>
+<section id="how-much-is-missing" class="slide level2 smaller">
+<h2>How much is missing?</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: right;">Missing</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Attainment 8</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Progress 8</td>
+<td style="text-align: right;">21.9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pupils on roll</td>
+<td style="text-align: right;">0.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">% disadvantaged</td>
+<td style="text-align: right;">21.9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ofsted rating</td>
+<td style="text-align: right;">16.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Overall absence</td>
+<td style="text-align: right;">22.0%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li>Always check this <strong>before</strong> you compute anything</li>
+<li>And ask <em>why</em> each one is missing, not just how many</li>
+</ul>
+</section>
+<section id="missing-values-have-a-distribution-too" class="slide level2 smaller">
+<h2>Missing values have a distribution too</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><a href="EDA1_lecture_files/figure-html/missingness-not-random-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22"><img data-src="EDA1_lecture_files/figure-html/missingness-not-random-1.png" class="quarto-figure quarto-figure-center" width="1008"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment">If values went missing at random, the two curves on the left would sit on top of each other</li>
+<li class="fragment">Median size where Progress 8 is missing: <strong>247</strong> pupils. Where it is present: <strong>1,019</strong></li>
+<li class="fragment">Independent schools are missing it <strong>99.6%</strong> of the time; maintained schools <strong>0.0%</strong></li>
+</ul>
+</section>
+<section id="so-the-gaps-are-data" class="slide level2">
+<h2>So the gaps are data</h2>
+<ul>
+<li class="fragment"><code>SUPP</code> means <em>suppressed because the numbers are small</em> — so a gap is telling you the school is <strong>small</strong></li>
+<li class="fragment">Independent schools sit outside the state accountability system, so a gap can also mean <strong>“not measured here”</strong></li>
+<li class="fragment">Drop every incomplete row and you have quietly deleted small schools and independent schools from your analysis</li>
+<li class="fragment"><strong>Which is a decision, exactly like the filtering we did earlier</strong></li>
+</ul>
+<div class="fragment">
+<p>Always look at <em>which</em> cases are missing before you decide what to do about them.</p>
+<aside class="notes">
+<p>This is the replacement for the Null Island slide. The point is stronger with our own data: missingness here is structured, predictable, and informative, rather than being an absence of information.</p>
+<p>Ties directly back to the population-to-sample slides, and forward to next week’s treatment of representativeness.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section>
+<section id="outliers" class="slide level2 smaller">
+<h2>Outliers</h2>
+<ul>
+<li>A data point that differs significantly from other observations</li>
+<li>There are three types of outliers</li>
+<li>Please explain the rationale for removing any identified outliers, including the criteria and methods used</li>
+</ul>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 31%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Source</th>
+<th>Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Error Outliers</strong></td>
+<td>Mistakes in collection, entry or measurement — e.g.&nbsp;a temperature sensor reading 500 °C</td>
+<td>Should be corrected or removed</td>
+</tr>
+<tr class="even">
+<td><strong>Irregular Pattern Outliers</strong></td>
+<td>Genuinely occur, but do not follow the general pattern — e.g.&nbsp;a spike in sales on Black Friday</td>
+<td>May indicate events worth investigating. If studying the overall pattern, remove</td>
+</tr>
+<tr class="odd">
+<td><strong>Influential Outliers</strong></td>
+<td>Appear extreme but are integral to the underlying pattern — e.g.&nbsp;a special school in our attainment data</td>
+<td>Keep them; removing them distorts the analysis or hides something important</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Previously this was three near-identical slides revealing one row at a time. Consolidated. If you want the reveal back, wrap each row in a fragment.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="what-counts-as-an-outlier" class="slide level2 smaller">
+<h2>What counts as an outlier?</h2>
+<p>Two standard rules, and they are just conventions:</p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>The standard score</strong></p>
+<p>Use the <span class="math inline">\(z\)</span> we met earlier, and flag anything with <span class="math inline">\(|z| &gt; 3\)</span> — or 2, or 2.5, depending on who you ask.</p>
+<p><span class="math inline">\(z\)</span> measures <em>how far from average</em> a value is. The <strong>threshold</strong> is what turns that into a claim about outliers.</p>
+</div><div class="column" style="width:50%;">
+<p><strong>Tukey’s fences</strong></p>
+<p>Flag anything below <span class="math inline">\(Q_1 - 1.5 \times IQR\)</span> or above <span class="math inline">\(Q_3 + 1.5 \times IQR\)</span>.</p>
+<p>Widen to <span class="math inline">\(3 \times IQR\)</span> for “far out” values.</p>
+</div></div>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: right;">Schools flagged</th>
+<th style="text-align: right;">% of schools</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">|z| &gt; 2</td>
+<td style="text-align: right;">165</td>
+<td style="text-align: right;">5.1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">|z| &gt; 3</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">1.9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tukey 1.5 x IQR</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">4.2%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tukey 3 x IQR</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.2%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="fragment">
+<p>Four rules, four answers, on the same 3,250 schools. <strong>“Outlier” is a choice, not a fact</strong> — so say which rule you used.</p>
+</div>
+</section>
+<section id="error-or-the-most-interesting-thing-in-your-data" class="slide level2 smaller">
+<h2>Error, or the most interesting thing in your data?</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<colgroup>
+<col style="width: 55%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">School</th>
+<th style="text-align: left;">Local authority</th>
+<th style="text-align: right;">Attainment 8</th>
+<th style="text-align: right;">z</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">The Henrietta Barnett School</td>
+<td style="text-align: left;">Barnet</td>
+<td style="text-align: right;">87.6</td>
+<td style="text-align: right;">+4.36</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wilson’s School</td>
+<td style="text-align: left;">Sutton</td>
+<td style="text-align: right;">86.4</td>
+<td style="text-align: right;">+4.23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Queen Elizabeth’s School, Barnet</td>
+<td style="text-align: left;">Barnet</td>
+<td style="text-align: right;">85.5</td>
+<td style="text-align: right;">+4.14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">St Olave’s and St Saviour’s Grammar School</td>
+<td style="text-align: left;">Bromley</td>
+<td style="text-align: right;">84.4</td>
+<td style="text-align: right;">+4.02</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kendrick School</td>
+<td style="text-align: left;">Reading</td>
+<td style="text-align: right;">84.3</td>
+<td style="text-align: right;">+4.01</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li class="fragment">62 schools are beyond 3 standard deviations, and almost all of them are at the <strong>top</strong></li>
+<li class="fragment">Every school in that table is a <strong>selective grammar school</strong></li>
+<li class="fragment">These are not data errors. They are the single most informative cases in the file</li>
+</ul>
+<div class="fragment">
+<div style="background-color:#2e6260; color:white; padding:10px; border-radius:5px; font-size:0.9em;">
+<p>Delete your outliers and you would have deleted the evidence that <strong>selection matters enormously</strong> — which is exactly the question weeks 6 to 8 are about.</p>
+</div>
+<aside class="notes">
+<p>This is the point to labour. An outlier is a case that does not fit the pattern you assumed. Sometimes that means the measurement is wrong. Just as often it means the assumption is wrong, and the case is the finding.</p>
+<p>Contrast with the low end: Stephenson Studio School at 12.0 is a studio school with a tiny cohort, which is closer to the “different kind of thing” category we saw with special schools.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</div>
+</section>
+<section id="tukeys-fences-on-our-data" class="slide level2 smaller">
+<h2>Tukey’s fences on our data</h2>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Dataset</th>
+<th style="text-align: right;">Lower fence</th>
+<th style="text-align: right;">Upper fence</th>
+<th style="text-align: right;">Flagged as outliers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">All schools</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">73.8</td>
+<td style="text-align: right;">660</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mainstream secondaries only</td>
+<td style="text-align: right;">25.3</td>
+<td style="text-align: right;">66.9</td>
+<td style="text-align: right;">136</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<ul>
+<li class="fragment">On the <strong>full</strong> dataset almost nothing is flagged — the special schools have stretched the quartiles so far that the fences swallow them</li>
+<li class="fragment">On <strong>mainstream secondaries</strong> the method starts behaving sensibly</li>
+<li class="fragment">A rule applied to the wrong population gives a confidently wrong answer</li>
+</ul>
+<!-- ## Quiz: which type of outliers? -->
+<!-- - error vs. irregular pattern vs. influential -->
+<!-- 1.  A school recording an Attainment 8 score of 900 -->
+<!-- 2.  A school whose results collapsed in the year its building flooded -->
+<!-- 3.  The special schools in the national attainment distribution -->
+<!-- ## A row is a school, not a pupil -->
+<!-- ::: {.notes} -->
+<!-- PLACEHOLDER — new content needed. -->
+<!-- Intended point: the ecological fallacy. We can say "schools with more -->
+<!-- disadvantaged pupils have lower average attainment". We cannot say -->
+<!-- "disadvantaged pupils do worse" from this data — that is a statement about pupils, and we only have school averages. -->
+<!-- Weeks 6-8 are careful about this in practice but never name it. Naming it here would pay off across the whole term. -->
+<!-- ::: -->
+</section></section>
+<section>
+<section id="overview" class="title-slide slide level1 center">
+<h1>Overview</h1>
+<p><strong>Exploratory data analysis, part 1 — what have we got?</strong></p>
+<ul>
+<li><strong>Our dataset for the term</strong> — DfE school performance, 2022/23</li>
+<li><strong>Data types</strong> — Stevens’ four levels, and the finer statistical types that tell you which distribution and which model</li>
+<li><strong>Descriptive statistics: shape</strong> — what a distribution is, and how to read a histogram and a boxplot</li>
+<li><strong>Descriptive statistics: middle and spread</strong> — why the mean sat below the median, and why a mean without a standard deviation is half a number</li>
+<li><strong>Making things comparable</strong> — counts, rates and standard scores</li>
+<li><strong>Special values</strong> — DfE suppression codes, missingness that is not random, and outliers</li>
+</ul>
+</section>
+<section id="next-week" class="slide level2 smaller">
+<h2>Next week</h2>
+<p>Everything today was <strong>descriptive</strong> — statements about the 3,000-odd schools actually in front of us. Next week Bea turns that around.</p>
+<ul>
+<li class="fragment">We kept saying things like <em>“counts are Poisson”</em> and <em>“roughly normal, so about two thirds”</em>. <strong>Next week those become real objects</strong> with parameters you can compute with, rather than labels</li>
+<li class="fragment">We put absence on a logarithmic axis and watched it turn symmetric. <strong>Next week: why that works</strong>, and when to do it</li>
+<li class="fragment">We filtered out special and independent schools and watched the headline number move. That was us changing the population on purpose. <strong>Next week: the bias that was already there before you touched anything</strong></li>
+</ul>
+<div class="fragment">
+<p>Same two weeks, same question — <em>can I trust what this data seems to be telling me?</em></p>
+</div>
+</section></section>
+<section id="practical" class="title-slide slide level1 center">
+<h1>Practical</h1>
+<p>You will do all of that again yourself, on the same data, <strong>slicing it a different way</strong>.</p>
+<ul>
+<li class="fragment">Every step is given in <strong>both R and Python</strong> — pick whichever you prefer</li>
+<li class="fragment">Read and join the three DfE files, and handle the suppression codes properly</li>
+<li class="fragment">Classify the variables, then describe and plot one of them</li>
+<li class="fragment"><strong>Choose your own grouping variable</strong> — Ofsted rating, gender, religious character, local authority — and compare across its groups</li>
+<li class="fragment">Find what is missing, work out whether it is missing at random, and flag the outliers</li>
+<li class="fragment">Finish by writing down what your data can and cannot support a claim about</li>
+</ul>
+<div class="fragment">
+<p>Bring questions. The last task is the one the rest of this course exists to answer.</p>
+
+
+</div>
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../img/logo/full.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>© CASA &nbsp; | &nbsp; <a href="https://www.ucl.ac.uk/bartlett/casa">ucl.ac.uk/bartlett/casa</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/bea-taylor\.com\/quant_methods");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+    
+
+</body></html>

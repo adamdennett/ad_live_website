@@ -8,12 +8,16 @@ project:
     - "assets/noise.svg"
     - "assets/featured/**"
     - "CNAME"
+    # CASA0007 module site: pre-rendered in E:/Quant_Methods and copied in by
+    # _helpers/sync_casa0007.sh. Served as-is, never re-rendered here.
+    - "teaching/casa0007/site/**"
   render:
     - "*.qmd"
     - "blog/**/index.qmd"
     - "talks/**/index.qmd"
     - "teaching/**/index.qmd"
     - "!cv/**"
+    - "!teaching/casa0007/site/**"
 
 website:
   title: "Adam Dennett"

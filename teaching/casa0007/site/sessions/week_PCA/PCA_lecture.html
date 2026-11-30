@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link href="../..//img/favicon.ico" rel="icon">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1d5e050edb13250d4f64432100cad504.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.27">
+
+  <meta name="author" content="Bea Taylor">
+  <title>Quantitative Methods – Dimensionality Reduction</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-e3fc175b2ad73a9b2d590ac16d1e86f5.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<meta property="og:title" content="Dimensionality Reduction – Quantitative Methods">
+<meta property="og:image" content="https://bea-taylor.com/quant_methods/sessions/week_PCA/img/logo/full_sm.png">
+<meta property="og:site_name" content="Foundations">
+<meta property="og:locale" content="en_GB">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section id="title-slide" data-background-color="#4e3c56" data-background-image="../../img/web/title-slide.png" data-background-opacity="0.08" data-background-size="stretch" style="height:100%" class="center">
+
+<br>
+<br>
+
+<h1 class="title">Dimensionality Reduction</h1>
+
+
+<p><span style="margin:0px; font-weight:700;" class="author">Bea Taylor</span> - bea.taylor@ucl.ac.uk </p>
+
+<p style="opacity: 0.8">8th December 2026</p>
+
+<p style="opacity:0.8;">CASA0007 Quantitative Methods</p>
+
+</section>
+<section id="last-week" class="slide level2">
+<h2>Last week</h2>
+<p><strong>Lecture 8 was on multilevel regression</strong></p>
+<p>Looked at:</p>
+<ul>
+<li class="fragment">Understand Ordinary Least Squares (OLS) and Linear Mixed Effects (LME) models</li>
+<li class="fragment">Understand the difference between <em>Fixed Effects</em> and <em>Random Effects</em></li>
+<li class="fragment">Can use Python or R to run OLS and LME</li>
+</ul>
+</section>
+<section id="this-week" class="slide level2">
+<h2>This week</h2>
+<div style="text-align:center;">
+<img src="images/Wild_unsupervised_learning.png" alt="Wild of Unsupervised Learning" style="max-width:90%">
+<div style="font-size:0.8em; color: #555; margin-top:4px;">
+<pre><code>Image credit: Google Gemini</code></pre>
+</div>
+</div>
+</section>
+<section id="learning-objectives" class="slide level2">
+<h2>Learning Objectives</h2>
+<p>By the end of this lecture you should be able to:</p>
+<ol type="1">
+<li class="fragment">Explain the motivation of dimensionality reduction</li>
+<li class="fragment">Describe the principle of Principal Component Analysis</li>
+<li class="fragment">Apply PCA to school datasets or other datasets</li>
+</ol>
+</section>
+<section>
+<section id="supervised-vs-unsupervised-learning" class="title-slide slide level1 center">
+<h1>Supervised vs unsupervised learning</h1>
+<p>Two main categories of machine learning.</p>
+</section>
+<section id="supervised-learning" class="slide level2">
+<h2>Supervised learning</h2>
+<p><span style="color:#49a0c4">Machine learning techniques that use labelled datasets to train models to identify underlying patterns.</span></p>
+<ul>
+<li class="fragment">There is a <em>target variable</em> (or label) to predict</li>
+<li class="fragment">The <em>training dataset</em> has known target variable values</li>
+<li class="fragment">Use the training dataset to build a model to predict the target variable for new data points</li>
+</ul>
+</section>
+<section id="unsupervised-learning" class="slide level2">
+<h2>Unsupervised learning</h2>
+<p><span style="color:#49a0c4">Machine learning techniques that identify patterns in unlabeled datasets.</span></p>
+<ul>
+<li class="fragment">Theres is no target variable (label) to predict</li>
+<li class="fragment">Want to discover hidden patterns or data groupings, without the need for human input</li>
+</ul>
+<div class="fragment">
+<p>Principal component analysis (PCA) and Clustering are both types of unsupervised learning.</p>
+</div>
+</section></section>
+<section>
+<section id="high-dimensional-data" class="title-slide slide level1 center">
+<h1>High-dimensional data</h1>
+
+</section>
+<section id="dimensionality" class="slide level2">
+<h2>Dimensionality</h2>
+<p><span style="color:#49a0c4">Dimensionality refers to the number of features or variables in a dataset.</span></p>
+<ul>
+<li class="fragment">A tabular data of <em>M rows, N numerical columns</em> has a dimensionality of <strong>N</strong> (not <em>M</em>)</li>
+<li class="fragment">Note: A column representing seasons in a year has a dimensionality of <strong>4</strong>, or <strong>3</strong> (if using one-hot encoding and K-1 dummy variables), rather than <strong>1</strong></li>
+</ul>
+</section>
+<section id="quiz" class="slide level2 smaller">
+<h2>Quiz</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div style="text-align:center;">
+<img src="https://www.photofacts.nl/fotografie/foto/nh/nando_eosr6mk2.jpg" alt="Canon EOR R8" style="width:450px">
+<div style="font-size:0.8em; color: #555; margin-top:4px;">
+<pre><code>Image credit: www.photofacts.nl</code></pre>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p>Canon EOR R8 has a maximum resolution of 6000 * 4000 pixels for JPEG/HEIF, where every pixel corresponds to three colour channels (RGB).</p>
+<p>What is the dimensionality of an image from EOR R8?</p>
+<ul>
+<li><strong>A.</strong> 6000 * 4000</li>
+<li><strong>B.</strong> 6000 * 4000 * 3</li>
+<li><strong>C.</strong> 1</li>
+<li><strong>D.</strong> 6000 * 4000 * 3 * 2</li>
+</ul>
+</div></div>
+<aside class="notes">
+<p>In this case, the image has 6000 * 4000 pixels, and each pixel has 3 color channels (RGB). Therefore, the dimensionality is 6000 * 4000 * 3.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="quiz-1" class="slide level2 smaller">
+<h2>Quiz</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p>You are given the following dataset with 1000 rows and 3 columns.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th>x1</th>
+<th>x2</th>
+<th>month</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>1.2</td>
+<td>4.5</td>
+<td>Jan</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>3.4</td>
+<td>2.2</td>
+<td>Feb</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>-0.5</td>
+<td>3.3</td>
+<td>Mar</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>2.1</td>
+<td>-1.1</td>
+<td>Apr</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>0.0</td>
+<td>0.7</td>
+<td>May</td>
+</tr>
+<tr class="even">
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+</div><div class="column" style="width:50%;">
+<p>What is the dimensionality of the feature space for this dataset after one-hot encoding of the <em>month</em> column (with one category dropped)?</p>
+<ul>
+<li><strong>A.</strong> 2</li>
+<li><strong>B.</strong> 11<br>
+</li>
+<li><strong>C.</strong> 13<br>
+</li>
+<li><strong>D.</strong> 14</li>
+</ul>
+</div></div>
+</section>
+<section id="high-dimensional-data-1" class="slide level2">
+<h2>High-dimensional data</h2>
+<p><em>The curse of dimensionality!</em></p>
+<p>When data has a large number of dimensions:</p>
+<ul>
+<li class="fragment">Analysis is hard, e.g.&nbsp;multicollinearity &amp; variable selection in linear models</li>
+<li class="fragment">Interpretation is challenging</li>
+<li class="fragment">Visualisation is impossible</li>
+<li class="fragment">Storage is expensive</li>
+</ul>
+</section>
+<section id="exploitable-properties" class="slide level2">
+<h2>Exploitable properties</h2>
+<ul>
+<li class="fragment">Many dimensions are redundant and can be explained by a combination of other dimensions</li>
+<li class="fragment">Many dimensions are correlated</li>
+<li class="fragment">The data often lies in an underlying lower-dimensional space</li>
+</ul>
+</section>
+<section id="dimensionality-reduction" class="slide level2">
+<h2>Dimensionality reduction</h2>
+<ul>
+<li class="fragment">We can reduce the dimensionality of data by generating a new set of (fewer) dimensions<br>
+</li>
+<li class="fragment">Doesn’t change the number of data points</li>
+<li class="fragment">Often there is a cost of information loss</li>
+<li class="fragment">It is <em>unsupervised learning</em>, and there is no ground truth to validate the result</li>
+<li class="fragment">Can be viewed as <em>data compression</em></li>
+</ul>
+</section>
+<section id="dimensionality-reduction-as-compression" class="slide level2">
+<h2>Dimensionality reduction as compression</h2>
+<ul>
+<li><em>Music</em>: WAV → MP3
+<ul>
+<li>typical size reduction ≈ 10:1</li>
+<li>e.g.&nbsp;∼50&nbsp;MB → 5&nbsp;MB for an album</li>
+</ul></li>
+<li><em>Image</em>: TIFF → JPEG
+<ul>
+<li>typical size reduction ≈ 5:1&nbsp;to&nbsp;10:1</li>
+</ul></li>
+<li><em>Map projection</em>: Earth (3D ellipsoid) → 2D map
+<ul>
+<li>dimension reduction 3:2, with distortion of area/shape/distance</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>TIFF - very high quality raster based image format. Standard output for high spec DSLRs.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="map-projection" class="slide level2">
+<h2>Map projection</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="1" style="text-align:center;">
+<img src="images/stereoproj2.png" alt="Stereographic projection" style="max-width:70%">
+<div style="font-size:0.8em; color: #555; margin-top:4px;">
+<pre><code>Mathematical projection of a sphere onto a plane. The stereographic projection is conformal, meaning that it preserves angles. However, it does not preserve area or distance.
+Source: LibreTexts Mathematics.</code></pre>
+</div>
+</div>
+<div class="fragment fade-in" data-fragment-index="1" style="text-align:center;">
+<img src="images/Gall–Peters_projection_SW.jpg" alt="Gall-Peters projection" style="max-width:70%">
+<div style="font-size:0.8em; color: #555; margin-top:4px;">
+<pre><code>The Gall-Peters projection is an equal-area cylindrical map projection. It preserves area but distorts shapes, especially near the poles.
+Source: Wikipedia.</code></pre>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="principal-component-analysis-pca" class="title-slide slide level1 center">
+<h1>Principal component analysis (PCA)</h1>
+
+</section>
+<section id="pca" class="slide level2">
+<h2>PCA</h2>
+<ul>
+<li>A method for linear dimensionality reduction</li>
+<li>Each new dimension is a linear combination of original ones</li>
+<li>Proposed by Pearson (1901)* and Hotelling (1933)</li>
+<li>Still one of the most popular techniques for data compression and visualisation</li>
+</ul>
+<p><span style="font-size:0.6em; color:#555;">*Pearson, Karl. “LIII. On lines and planes of closest fit to systems of points in space.” The London, Edinburgh, and Dublin philosophical magazine and journal of science 2.11 (1901): 559-572</span></p>
+</section>
+<section id="illustration" class="slide level2">
+<h2>Illustration</h2>
+<ul>
+<li>simplified example of PCA from 2D to 1D</li>
+<li>Aim to find a ‘direction’ (i.e.&nbsp;a line) that keeps the most information (or variance) between data points in 2D</li>
+</ul>
+<div id="e3610daa" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><a href="PCA_lecture_files/figure-revealjs/cell-2-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="PCA_lecture_files/figure-revealjs/cell-2-output-1.png" width="375" height="360"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="which-direction-is-the-best" class="slide level2">
+<h2>Which direction is the best?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div id="87c7ac53" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><a href="PCA_lecture_files/figure-revealjs/cell-3-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="PCA_lecture_files/figure-revealjs/cell-3-output-1.png" width="471" height="456"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div id="b454163f" class="cell" data-results="asis" data-execution_count="3">
+<div class="cell-output cell-output-display cell-output-markdown">
+<div style="font-size: 15px;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 32%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Direction</th>
+<th style="text-align: right;">Variance (explained)</th>
+<th style="text-align: right;">Proportion of total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Original data (total)</td>
+<td style="text-align: right;">43.8053</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Projection on <span class="math inline">\(x_1\)</span> axis</td>
+<td style="text-align: right;">8.79708</td>
+<td style="text-align: right;">0.200822</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Projection on <span class="math inline">\(x_2\)</span> axis</td>
+<td style="text-align: right;">35.0083</td>
+<td style="text-align: right;">0.799178</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Projection on <span class="math inline">\(y=2x+0.1\)</span></td>
+<td style="text-align: right;">43.8013</td>
+<td style="text-align: right;">0.999908</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Projection on <span class="math inline">\(y=x\)</span></td>
+<td style="text-align: right;">39.4468</td>
+<td style="text-align: right;">0.900502</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="pca-automatically-searching-for-informative-directions" class="slide level2 smaller">
+<h2>PCA automatically searching for informative directions</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<ul>
+<li>PCA automatically searches the most informative direction, called the <strong>first principal component (PC)</strong></li>
+<li>After finding this one, PCA looks for a second PC:
+<ul>
+<li>Not overlapping the information already captured by the first PC</li>
+<li>With as much spread as possible between data points</li>
+<li>Not needed when 1st PC explains 100% variance</li>
+</ul></li>
+</ul>
+</div><div class="column" style="width:50%;">
+<div id="35c23cf8" class="cell" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><a href="PCA_lecture_files/figure-revealjs/cell-5-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="PCA_lecture_files/figure-revealjs/cell-5-output-1.png" width="499" height="383"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="generalisation-to-m-dimensional-dataset" class="slide level2">
+<h2>Generalisation to M-dimensional dataset</h2>
+<ul>
+<li class="fragment">The example above is for illustration; <span style="color:red">please don’t apply PCA to a 2-D dataset in your work</span></li>
+<li class="fragment">For data with M dimensions (not M columns), PCA method will find M (or fewer than M) PCs as a new space to represent the data points</li>
+<li class="fragment">These PCs are ranked by variance explained, i.e.&nbsp;#1 PC with maximal variance, followed by #2, #3</li>
+<li class="fragment">These PCs are uncorrelated with each other</li>
+<li class="fragment">We will choose the first <em>k</em> PCs for analysis, usually <span class="math inline">\(k\)</span>=2,3</li>
+</ul>
+<aside class="notes">
+<p>remember M dimensions is not the same as M columns.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="different-ways-to-understand-pca" class="slide level2">
+<h2>Different ways to understand PCA</h2>
+<ol type="1">
+<li>Maximum variance perspective (we did it!)</li>
+<li>Projection perspective</li>
+<li>Maths perspective - Eigenvector Computation and Low-Rank Approximations*</li>
+</ol>
+<ul>
+<li>See <em>Chapter 10, Mathematics for Machine Learning</em></li>
+</ul>
+</section>
+<section id="maths-perspective" class="slide level2">
+<h2>Maths perspective</h2>
+<ul>
+<li>Mathematically PCA is built on Linear Algebra principles (week 4).</li>
+<li>The goal is to describe the data using independent vectors.</li>
+<li>This is acheived through cosntructing the covariance matrix, which captures the relationships between the different dimensions of the data.</li>
+<li>Read more in this Medium article: <a href="https://medium.com/analytics-vidhya/the-math-of-principal-component-analysis-pca-bf7da48247fc">The Math of Principal Component Analysis (PCA)</a></li>
+</ul>
+<aside class="notes">
+<p>Very briefly thinking back to the linear algebra in week 4.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="pca-in-practice" class="title-slide slide level1 center">
+<h1>PCA in practice</h1>
+
+</section>
+<section id="illustrating-steps-of-pca" class="slide level2">
+<h2>Illustrating steps of PCA</h2>
+<div style="text-align:center;">
+<img src="images/example_PCA_steps.jpg" alt="Wild of Unsupervised Learning" style="max-width:70%">
+<div style="font-size:0.8em; color: #555; margin-top:4px;">
+<pre><code>Image credit: Mathematics for Machine Learning</code></pre>
+</div>
+</div>
+</section>
+<section id="how-to-choose-k" class="slide level2">
+<h2>How to choose k?</h2>
+<p>No hard and fast rule to choose the number of principal components, but there are some general guidelines.</p>
+<ol type="1">
+<li class="fragment">For visualisation: k = 2 or 3<br>
+</li>
+<li class="fragment">Keep components with eigenvalues &gt; 1. <em>Eigenvalue</em> of a PC is proportional to variance explained by this PC</li>
+<li class="fragment">Scree plot (elbow method): use the point where the bend happens, where the curve changes from <em>steep</em> to <em>flat</em></li>
+</ol>
+</section>
+<section id="scree-plots" class="slide level2">
+<h2>Scree plots</h2>
+<div style="text-align:center;">
+<p><img src="images/scree_plot.png" alt="Scree plot" style="max-width:70%"></p>
+</div>
+</section>
+<section id="example-pca-on-performance-disadvantage-attributes-of-school-data" class="slide level2">
+<h2>Example: PCA on performance &amp; disadvantage attributes of school data</h2>
+<div id="3f016e56" class="cell" data-execution_count="5">
+<div class="cell-output cell-output-display cell-output-markdown">
+<div style="font-size: 12px;">
+<table class="caption-top">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 85%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Attribute</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PTFSM6CLA1A</td>
+<td style="text-align: left;">Percentage of pupils eligible for Free School Meals in the past six years (FSM6) and/or Children Looked After (CLA1A).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PTNOTFSM6CLA1A</td>
+<td style="text-align: left;">Percentage of pupils not eligible for FSM6 and not CLA1A.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PNUMEAL</td>
+<td style="text-align: left;">Percentage of pupils whose first language is known or believed to be other than English.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PNUMFSMEVER</td>
+<td style="text-align: left;">Percentage of pupils who have ever been eligible for Free School Meals in the past six years (FSM6 measure).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ATT8SCR_FSM6CLA1A</td>
+<td style="text-align: left;">Average Attainment 8 score for pupils eligible for FSM6 and/or CLA1A.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ATT8SCR_NFSM6CLA1A</td>
+<td style="text-align: left;">Average Attainment 8 score for pupils not eligible for FSM6 and not CLA1A.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ATT8SCR_BOYS</td>
+<td style="text-align: left;">Average Attainment 8 score for male pupils.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ATT8SCR_GIRLS</td>
+<td style="text-align: left;">Average Attainment 8 score for female pupils.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P8MEA_FSM6CLA1A</td>
+<td style="text-align: left;">Progress 8 measure for disadvantaged pupils (FSM6 and/or CLA1A).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P8MEA_NFSM6CLA1A</td>
+<td style="text-align: left;">Progress 8 measure for non-disadvantaged pupils.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="scree-plot" class="slide level2">
+<h2>Scree plot</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div id="696a780b" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display cell-output-markdown">
+<div style="font-size: 18px;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: right;">n_pc</th>
+<th style="text-align: right;">explained_var</th>
+<th style="text-align: right;">cum_var</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.61</td>
+<td style="text-align: right;">0.61</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.255</td>
+<td style="text-align: right;">0.865</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.053</td>
+<td style="text-align: right;">0.918</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.955</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.028</td>
+<td style="text-align: right;">0.983</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.007</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.994</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.005</td>
+<td style="text-align: right;">0.999</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div id="df81349f" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><a href="PCA_lecture_files/figure-revealjs/cell-8-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img data-src="PCA_lecture_files/figure-revealjs/cell-8-output-1.png" width="514" height="376"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="how-many-data-points-are-sufficient-for-pca" class="slide level2">
+<h2>How many data points are sufficient for PCA</h2>
+<ul>
+<li class="fragment"><strong>Rule 1</strong> “5-10 times as many subjects as variables”
+<ul>
+<li class="fragment">e.g.&nbsp;with 10 variables, we need at least 50 or 100 data points</li>
+</ul></li>
+<li class="fragment"><strong>Rule 2</strong>: with several hundred observations, PCA are probably reliable.</li>
+</ul>
+<div class="fragment">
+<ul>
+<li>Reference: R in Action, by Robert I Kabacoff</li>
+<li><a href="https://stats.stackexchange.com/questions/45820/minimum-sample-size-for-pca-or-fa-when-the-main-goal-is-to-estimate-only-few-com">Discussion on StackExchange</a></li>
+</ul>
+</div>
+</section>
+<section id="pca-is-not-factor-analysis" class="slide level2">
+<h2><em>PCA</em> is not <em>factor analysis</em></h2>
+<ul>
+<li>PCA aims to find PCs that are combination of original variables for maximising the variance explained.</li>
+<li>Factor analysis (FA) aims to find hidden factors that underlie or <em>cause</em> the observed variables.</li>
+</ul>
+<div style="text-align:center;">
+<img src="images/PCA_FA.jpg" alt="Wild of Unsupervised Learning" style="max-width:120%">
+<div style="font-size:0.8em; color: #555; margin-top:4px;">
+<pre><code>Source: R in Action</code></pre>
+</div>
+</div>
+</section>
+<section id="balancing-components-with-information-loss" class="slide level2">
+<h2>Balancing components with information loss</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="1" style="width:100%; margin:0; align-self:start;">
+<p>Example of PCA on the <a href="https://www.kaggle.com/datasets/hojjatk/mnist-dataset">MNIST</a> dataset.</p>
+<ul>
+<li>60,000 examples of handwritten digits 0~9.</li>
+<li>Each digit is an 28*28 image or 784 pixels (dimensions)</li>
+</ul>
+</div>
+<div class="fragment fade-in" data-fragment-index="1" style="text-align:center;">
+<img src="images/MNIST_example.jpg" alt="MNIST" style="max-width:90%">
+<div style="font-size:0.8em; color: #555; margin-top:4px;">
+<pre><code>Source: Chapter 10, Mathematics for Machine Learning</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="example-of-pca-on-a-research-question" class="slide level2">
+<h2>Example of PCA on a research question</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="1" style="width:100%; margin:0; align-self:start;">
+<p><a href="https://www.sciencedirect.com/science/article/pii/S1470160X23009809">Mapping social vulnerability to floods. A comprehensive framework using a vulnerability index approach and PCA analysis</a></p>
+<ul>
+<li><strong>Research question:</strong> Create an index of social vulnerability to floods in the Somes-Tisa river basin in Romania.</li>
+<li><strong>Data:</strong> 76 regions, each with data on 14 indicators
+<ul>
+<li>indicators such as population density, population growth rate, percent of built up area, access to drinking water</li>
+<li>note: 14 indicators = 14 dimensions</li>
+</ul></li>
+<li><strong>Method:</strong> applied PCA to create a composite index of vulnerability.</li>
+</ul>
+</div>
+<div class="fragment fade-in" data-fragment-index="1" style="text-align:center;">
+<img src="images/ajtai_figure_4_PCA_loading.png" alt="PCA loadings" style="max-width:40%">
+<div style="font-size:0.8em; color: #555; margin-top:4px;">
+<pre><code>Source: Ajtai, I., Ștefănie, H., Maloș, C., Botezan, C., Radovici, A., Bizău-Cârstea, M., &amp; Baciu, C. (2023). Mapping social vulnerability to floods. A comprehensive framework using a vulnerability index approach and PCA analysis. Ecological Indicators, 154, 110838.</code></pre>
+</div>
+</div>
+</div>
+</section>
+<section id="using-pca-is-practise" class="slide level2">
+<h2>Using PCA is practise</h2>
+<ul>
+<li>large number of variables</li>
+<li>want to reduce the variables</li>
+<li>want to understand how the variables relate to each other</li>
+</ul>
+</section>
+<section id="quiz-2" class="slide level2">
+<h2>Quiz</h2>
+<ul>
+<li class="fragment">What is the main goal of PCA?</li>
+<li class="fragment">How should you decide how many principal components to retain?</li>
+<li class="fragment">I have a dataset with a dimension of 3, should I use PCA to reduce it to 2 dimensions? Why or why not?</li>
+</ul>
+</section>
+<section id="key-takeaways" class="slide level2">
+<h2>Key takeaways</h2>
+<ul>
+<li>High-dimensional data often lies in lower-dimensional space, thus dimensionality reduction is possible.</li>
+<li>PCA is a linear dimensionality reduction method.</li>
+<li>PCA aims to maximise variance explained by PCs.</li>
+<li>The output PCs are ranked by the explained variance, and these PCs are not correlated.</li>
+<li>PCA results can be used for visualisation or as input to regression/clustering.</li>
+</ul>
+</section>
+<section id="practical" class="slide level2">
+<h2>Practical</h2>
+<ul>
+<li>The practical will focus on calculating and interpreting PCA.<br>
+</li>
+<li>Have your questions prepared!</li>
+</ul>
+
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../../img/logo/full.svg" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>© CASA &nbsp; | &nbsp; <a href="https://www.ucl.ac.uk/bartlett/casa">ucl.ac.uk/bartlett/casa</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/bea-taylor\.com\/quant_methods");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+    
+
+</body></html>
